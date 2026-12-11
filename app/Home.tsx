@@ -5,6 +5,8 @@ import { useEffect, useState } from "react";
 const CHECKOUT_URL = "https://pay.hotmart.com/J104723641E?bid=1796958686633";
 const HOTMART_IMAGE =
   "https://hotmart.s3.amazonaws.com/product_pictures/357f2ca6-6b40-4ef0-b064-99de272fa30c/PostparaInstagramsobrecursodenaildesignerrosaecinza.PNG";
+const HOTMART_SECOND_IMAGE =
+  "https://static-media.hotmart.com/TLllXLNRpicyd-9FVdTTurKzwLI=/filters:quality(1):format(webp)/klickart-prod/uploads/media/file/10532488/kaka.jpeg";
 
 function Countdown() {
   const [remaining, setRemaining] = useState(15 * 60);
@@ -75,7 +77,7 @@ export default function Home() {
       </section>
 
       <section className="about-section reveal" id="karina">
-        <div className="about-visual" aria-label="Identidade visual de Karina Souza"><div className="about-monogram">KS</div><div className="about-visual-note">17 anos<br />de unhas de alto padrão</div><div className="about-visual-line" /></div>
+        <div className="about-visual"><img src={HOTMART_SECOND_IMAGE} alt="Karina Souza em uma imagem original da página da Hotmart" /></div>
         <div className="about-copy"><p className="eyebrow">Sobre Karina</p><h2>Experiência que acolhe.<br />Método que transforma.</h2><p>Minha missão vai além de fazer unhas, é sobre elevar a autoestima das minhas clientes e capacitar pessoas a conquistarem sua independência financeira.</p><p>Com 17 anos de profissão, desenvolvi técnicas que unem durabilidade e naturalidade. Hoje, divido meu tempo entre o atendimento em mesa e a formação de novos profissionais que desejam dominar a arte das unhas com excelência.</p><div className="about-signature">Karina Souza <span>unhas de alto padrão</span></div></div>
       </section>
 
