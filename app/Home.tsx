@@ -44,6 +44,7 @@ export default function Home() {
         <nav><a href="#conteudo">O curso</a><a href="#karina">Sobre a Karina</a><a href="#video">Aula e inspiração</a></nav>
         <a className="header-cta" href={CHECKOUT_URL}>Quero começar <span>↗</span></a>
       </header>
+      <div className="urgency-bar" role="status" aria-live="polite"><div className="urgency-inner"><span className="urgency-message"><span className="pulse-dot" />A promoção desta visita termina em:</span><Countdown /><span className="urgency-note">Garanta o acesso antes que a condição especial acabe.</span></div></div>
 
       <section className="hero" id="top">
         <div className="hero-copy reveal">
@@ -81,7 +82,7 @@ export default function Home() {
       <section className="offer-section reveal" id="oferta">
         <div className="offer-heading"><div className="offer-alert"><span className="pulse-dot" />Atenção: sua condição especial pode acabar logo</div><p className="eyebrow">A sua próxima fase começa aqui</p><h2>Você não precisa<br /><em>começar perfeita.</em></h2><p>Precisa de um passo a passo que faça sentido.</p></div>
         <div className="offer-card"><div className="offer-label">Oferta especial · curso online</div><p className="old-price">de um curso completo para a sua mesa</p><div className="price">R$ <strong>77,90</strong></div><p className="installments">ou em até 11x no cartão</p><a className="offer-button" href={CHECKOUT_URL}>Garantir meu acesso agora <span>↗</span></a><div className="objections"><p>✓ Acesso imediato pelo celular ou computador</p><p>✓ Aprenda do zero, mesmo sem experiência</p><p>✓ Certificado digital ao concluir as aulas</p><p>✓ Você tem 7 dias de garantia incondicional</p></div><div className="guarantee"><b>7 dias</b><span>para assistir, praticar e decidir com tranquilidade.</span></div></div>
-        <div className="offer-footer"><span>Oferta especial desta visita · termina em breve</span><Countdown /></div>
+        <div className="offer-footer"><span>Oferta especial por tempo limitado · acesso imediato após a confirmação</span></div>
       </section>
 
       <footer className="site-footer"><span>© Studio Karina Souza</span><a href="https://www.instagram.com/vertexxconsulting" target="_blank" rel="noreferrer">Criado por <b>Vertex Consulting</b> ↗</a></footer>
