@@ -7,32 +7,25 @@ const HOTMART_IMAGE =
   "https://hotmart.s3.amazonaws.com/product_pictures/357f2ca6-6b40-4ef0-b064-99de272fa30c/PostparaInstagramsobrecursodenaildesignerrosaecinza.PNG";
 
 function Countdown() {
-  const [remaining, setRemaining] = useState({ days: 2, hours: 11, minutes: 42, seconds: 18 });
+  const [remaining, setRemaining] = useState(15 * 60);
 
   useEffect(() => {
-    const end = Date.now() + (((2 * 24 + 11) * 60 + 42) * 60 + 18) * 1000;
+    const end = Date.now() + 15 * 60 * 1000;
+    const update = () => setRemaining(Math.max(0, Math.ceil((end - Date.now()) / 1000)));
+    update();
     const timer = window.setInterval(() => {
-      const total = Math.max(0, end - Date.now());
-      const seconds = Math.floor(total / 1000);
-      setRemaining({
-        days: Math.floor(seconds / 86400),
-        hours: Math.floor((seconds % 86400) / 3600),
-        minutes: Math.floor((seconds % 3600) / 60),
-        seconds: seconds % 60,
-      });
+      update();
     }, 1000);
     return () => window.clearInterval(timer);
   }, []);
 
+  const minutes = Math.floor(remaining / 60);
+  const seconds = remaining % 60;
   return (
     <div className="countdown" aria-label="Contador regressivo da oferta">
-      <span><strong>{String(remaining.days).padStart(2, "0")}</strong><small>dias</small></span>
+      <span><strong>{String(minutes).padStart(2, "0")}</strong><small>minutos</small></span>
       <i>:</i>
-      <span><strong>{String(remaining.hours).padStart(2, "0")}</strong><small>horas</small></span>
-      <i>:</i>
-      <span><strong>{String(remaining.minutes).padStart(2, "0")}</strong><small>min</small></span>
-      <i>:</i>
-      <span><strong>{String(remaining.seconds).padStart(2, "0")}</strong><small>seg</small></span>
+      <span><strong>{String(seconds).padStart(2, "0")}</strong><small>segundos</small></span>
     </div>
   );
 }
@@ -81,14 +74,14 @@ export default function Home() {
       </section>
 
       <section className="about-section reveal" id="karina">
-        <div className="about-image"><img src={HOTMART_IMAGE} alt="Karina Souza, criadora do curso Manicure Confiante" /></div>
+        <div className="about-visual" aria-label="Identidade visual de Karina Souza"><div className="about-monogram">KS</div><div className="about-visual-note">17 anos<br />de unhas de alto padrão</div><div className="about-visual-line" /></div>
         <div className="about-copy"><p className="eyebrow">Sobre Karina</p><h2>Experiência que acolhe.<br />Método que transforma.</h2><p>Minha missão vai além de fazer unhas, é sobre elevar a autoestima das minhas clientes e capacitar pessoas a conquistarem sua independência financeira.</p><p>Com 17 anos de profissão, desenvolvi técnicas que unem durabilidade e naturalidade. Hoje, divido meu tempo entre o atendimento em mesa e a formação de novos profissionais que desejam dominar a arte das unhas com excelência.</p><div className="about-signature">Karina Souza <span>unhas de alto padrão</span></div></div>
       </section>
 
       <section className="offer-section reveal" id="oferta">
-        <div className="offer-heading"><p className="eyebrow">A sua próxima fase começa aqui</p><h2>Você não precisa<br /><em>começar perfeita.</em></h2><p>Precisa de um passo a passo que faça sentido.</p></div>
+        <div className="offer-heading"><div className="offer-alert"><span className="pulse-dot" />Atenção: sua condição especial pode acabar logo</div><p className="eyebrow">A sua próxima fase começa aqui</p><h2>Você não precisa<br /><em>começar perfeita.</em></h2><p>Precisa de um passo a passo que faça sentido.</p></div>
         <div className="offer-card"><div className="offer-label">Oferta especial · curso online</div><p className="old-price">de um curso completo para a sua mesa</p><div className="price">R$ <strong>77,90</strong></div><p className="installments">ou em até 11x no cartão</p><a className="offer-button" href={CHECKOUT_URL}>Garantir meu acesso agora <span>↗</span></a><div className="objections"><p>✓ Acesso imediato pelo celular ou computador</p><p>✓ Aprenda do zero, mesmo sem experiência</p><p>✓ Certificado digital ao concluir as aulas</p><p>✓ Você tem 7 dias de garantia incondicional</p></div><div className="guarantee"><b>7 dias</b><span>para assistir, praticar e decidir com tranquilidade.</span></div></div>
-        <div className="offer-footer"><span>Oferta disponível por tempo limitado</span><Countdown /></div>
+        <div className="offer-footer"><span>Oferta especial desta visita · termina em breve</span><Countdown /></div>
       </section>
 
       <footer className="site-footer"><span>© Studio Karina Souza</span><a href="https://www.instagram.com/vertexxconsulting" target="_blank" rel="noreferrer">Criado por <b>Vertex Consulting</b> ↗</a></footer>
