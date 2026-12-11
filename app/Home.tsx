@@ -73,7 +73,7 @@ export default function Home() {
 
       <section className="video-section reveal" id="video">
         <div className="video-copy"><p className="eyebrow">Veja de perto</p><h2>Conheça o universo da Karina.</h2><p>Um pouco da rotina, dos materiais e do cuidado que fazem parte de uma unha de alto padrão.</p><a href={CHECKOUT_URL} className="text-link">Quero aprender com a Karina <span>↗</span></a></div>
-        <div className="video-frame"><iframe src="https://www.youtube.com/embed/YVHDnz_It8U?rel=0" title="Conteúdo de Karina Souza sobre manicure" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen /></div>
+        <div className="video-frame"><iframe src="https://www.youtube.com/embed/xTZa2C1x6t4?rel=0" title="Conteúdo de Karina Souza sobre manicure" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen /></div>
       </section>
 
       <section className="about-section reveal" id="karina">
