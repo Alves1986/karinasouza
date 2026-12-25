@@ -1,3 +1,7 @@
+// Script avulso já executado (imagens webp geradas em public/).
+// O sharp NÃO é dependência do projeto: ele entrou no package.json sem atualizar o
+// pnpm-lock.yaml e quebrou o deploy de produção (ERR_PNPM_OUTDATED_LOCKFILE).
+// Para rodar de novo: instale antes com `pnpm add -D sharp` (atualiza o lockfile junto).
 import sharp from "sharp";
 import { writeFile, mkdir } from "node:fs/promises";
 
